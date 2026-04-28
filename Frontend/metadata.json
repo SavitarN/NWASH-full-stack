@@ -1,0 +1,13 @@
+{
+  "name": "RRPCD - Regulatory Roadmap Dashboard",
+  "description": "Regulatory Roadmap & Partner Coordination Dashboard for the Department of Water Supply and Sewerage Management (DWSSM), Nepal.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "Data Visualization",
+    "GIS Mapping",
+    "Compliance Monitoring",
+    "Operational Management"
+  ]
+}
