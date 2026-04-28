@@ -1,8 +1,8 @@
-const express = require("express")
-const { saveData } = require("../controllers/saveData")
+const express = require("express");
+const { saveData } = require("../controllers/saveData");
 
-const Router = express.Router()
+const Router = express.Router();
 
-Router.post('/saveData', saveData)
+Router.post("/saveData", saveData);
 
-module.exports = Router
+module.exports = Router;

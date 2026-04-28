@@ -1,37 +1,32 @@
-//Imported File for database
-require("./database/connection")
+require("dotenv").config();
 
-// Imported files for saveData and getData for excell file
-const saveData = require('./routes/saveDataRoute')
-const getData = require('./routes/getDataRoute')
+// Database (must come AFTER dotenv)
+require("./database/connection");
 
-// Imported Map routes for wards and districts
-const getWards = require('./routes/getWardRoute')
-const getDistricts = require('./routes/getDistrictRoute')
+// Routes
+const saveData = require("./routes/saveDataRoute");
+const getData = require("./routes/getDataRoute");
+const getWards = require("./routes/getWardRoute");
+const getDistricts = require("./routes/getDistrictRoute");
 
+// Libraries
+const express = require("express");
+const cors = require("cors");
+const status = require("express-status-monitor");
 
-// Library imports
-const express = require('express')
-const cors = require('cors')
-const status = require('express-status-monitor')
-require('dotenv').config({ quiet: true })
+// App init
+const app = express();
 
-//Object Initilization
-const app = express()
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(status());
 
-//Server modifications
-app.use(cors())
-app.use(express.json())
-app.use(status())
+// Routes
+app.use("/data", saveData, getData);
+app.use("/map", getWards, getDistricts);
 
-//Routes
-app.use('/data', saveData, getData)
-
-//Map Routes
-app.use('/map', getWards, getDistricts)
-
-
-//Server Running
+// Server
 app.listen(process.env.PORT, () => {
-    console.log(`Server running on port ${process.env.PORT}`)
-})
+  console.log(`Server running on port ${process.env.PORT}`);
+});

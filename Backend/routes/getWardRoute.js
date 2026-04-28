@@ -1,8 +1,8 @@
-const express = require("express")
-const { getWards } = require("../controllers/getWards")
+const express = require("express");
+const { getWards } = require("../controllers/getWards");
 
-const Router = express.Router()
+const Router = express.Router();
 
-Router.get('/getWards', getWards)
+Router.get("/getWards", getWards);
 
-module.exports = Router
+module.exports = Router;
